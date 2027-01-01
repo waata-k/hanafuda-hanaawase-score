@@ -11,6 +11,14 @@
 3. 2人分を入れたら3人目を選び、「残りを全部〇〇へ」を押します。
 4. 得点を確かめて「記録」を押すと、成績表に加わり次の回へ進みます。
 
+### 写真で読み取る
+
+「写真で読み取る」を押し、取り札を重ねずに少し離して並べ、真上から撮ります。見つけた札が写真と並んで出るので、違っていれば押して直します。「？」が付いた札は、確かめるまで入りません。
+
+- 読み取りはすべてブラウザの中で行い、写真はどこにも送りません。
+- 直した札の見た目（32×52画素）をその端末に保存し、次から見分けやすくします。画面から消せます。
+- 暗い写真、光の反射、札の重なり、見本と大きく違う絵柄は苦手です。
+
 名前、回数（3・6・9・12回戦）、特殊ルール、役の点数は「設定」で変えられます。記録はブラウザの中だけに保存されます。
 
 ## 計算方法
@@ -31,7 +39,9 @@
 
 ## 開発
 
-ビルドは不要で、`index.html` を開けば動きます。計算は `score.js`、画面は `app.js` にあります。
+ビルドは不要で、`index.html` を開けば動きます。計算は `score.js`、画面は `app.js`、写真の読み取りは `recognize.js`（画面は `photo.js`）にあります。写真の読み取りだけは `index.html` を直接開くと動かないので、`python3 -m http.server` などで開いてください。
+
+見本の `templates.js` は、`cards/` の画像から `python3 tools/make-templates.py cards 作業用フォルダ templates.js` で作ります（macOS と Pillow が必要）。
 
 ```bash
 node --test
@@ -39,4 +49,4 @@ node --test
 
 ## 札の画像
 
-`cards/` の画像は、Louie Mantia さんの原画をもとに、すけじょさんが伝統的な配色にしたものです（[Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_Hanafuda_with_traditional_colors_%28black_border%29)）。ライセンスは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) です。ファイル名だけを変更しています。
+`cards/` の画像は、Louie Mantia さんの原画をもとに、すけじょさんが伝統的な配色にしたものです（[Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_Hanafuda_with_traditional_colors_%28black_border%29)）。ライセンスは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) です。ファイル名だけを変更しています。`templates.js` はこの画像を縮小・加工したもので、同じライセンスです。

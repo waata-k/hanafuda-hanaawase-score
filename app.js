@@ -171,6 +171,7 @@
     $('fillRest').textContent = `残りを全部${nameOf(state.active)}へ`;
     $('fillRest').disabled = done || r.complete;
     $('clear').disabled = done || r.remaining === 48;
+    $('photoOpen').disabled = done;
     $('remaining').textContent = done ? `${winners}の勝ち（${fmt(best)}点）`
       : !r.complete ? `あと${r.remaining}枚を割り当てると得点が出ます。`
       : r.fuke ? 'フケ（20点以下の人がいるため全員引き分け）です。' : '48枚そろいました。';
@@ -297,6 +298,14 @@
   document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => {
     if (e.target === d || e.target.hasAttribute('data-close')) d.close();
   }));
+
+  // 写真の読み取り画面（photo.js）から使う窓口
+  window.HanafudaApp = {
+    h, nameOf,
+    active: () => state.active,
+    owner: (id) => state.draft.owner[id],
+    give: (ids) => { ids.forEach((id) => { state.draft.owner[id] = state.active; }); update(); },
+  };
 
   update();
 })();

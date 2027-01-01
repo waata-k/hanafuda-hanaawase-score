@@ -27,6 +27,7 @@
       <h2 id="entryTitle">取り札</h2>
       <p id="hint" class="hint"></p>
       <div class="tools">
+        <button type="button" id="photoOpen">写真で読み取る</button>
         <button type="button" id="fillRest"></button>
         <button type="button" id="clear">札をすべて戻す</button>
       </div>
@@ -62,6 +63,27 @@
   <div id="yakuList"></div>
 </dialog>
 
+<dialog id="photoDialog" aria-labelledby="photoTitle">
+  <div class="dialog-head"><h2 id="photoTitle"></h2><button type="button" data-close>閉じる</button></div>
+  <div id="photoMain">
+    <p>取り札を重ねずに、少し離して並べ、真上から撮ってください。写真はこの端末の中だけで処理し、どこにも送りません。</p>
+    <label class="file"><span id="photoPick">写真を撮る・選ぶ</span><input type="file" id="photoFile" accept="image/*"></label>
+    <p id="photoStatus" role="status"></p>
+    <div id="photoStage" class="stage" hidden><canvas id="photoCanvas"></canvas><div id="photoBoxes"></div></div>
+    <div id="photoPairs" class="pairs"></div>
+    <p id="photoNote" class="hint"></p>
+    <button type="button" id="photoApply" class="primary wide" hidden></button>
+    <p id="photoLearned" class="hint"></p>
+  </div>
+  <div id="photoPicker" hidden>
+    <div id="photoCompare" class="compare"></div>
+    <button type="button" id="photoOk" class="primary wide"></button>
+    <div class="tools"><button type="button" id="photoDrop">札ではない（外す）</button><button type="button" id="photoBack">戻る</button></div>
+    <p>違うときは、正しい札を選んでください。</p>
+    <div id="photoChoices" class="choices"></div>
+  </div>
+</dialog>
+
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
   <div class="dialog-head"><h2 id="settingsTitle">設定</h2><button type="button" data-close>閉じる</button></div>
   <div id="settings"></div>
@@ -69,5 +91,6 @@
 
 <script src="score.js"></script>
 <script src="app.js"></script>
+<script src="photo.js"></script>
 </body>
 </html>
