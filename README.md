@@ -19,6 +19,8 @@
 
 役と点数の初期値は[任天堂の「花合わせ」](https://www.nintendo.com/jp/others/hanafuda_kabufuda/howtoplay/hanaawase/index.html)に合わせています。
 
+設定で「得点のマイナスあり」をオフにすると、得点 = 札の点の合計 + 自分の役の点 になり、マイナスは出ません。
+
 特殊ルールの扱い（初期値はすべてオフ）:
 
 - 大場・絶場: 役の点も含めた得点全体を2倍・3倍にします。

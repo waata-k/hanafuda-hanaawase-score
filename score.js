@@ -54,6 +54,7 @@
     fuke: false, // 20点以下がいたら引き分け
     useBa: false, // 大場・絶場
     useHand: false, // 七カス・六カス
+    minus: true, // false なら −88 と他の人の役を引かず、札の点＋自分の役だけにする
     points: {}, // 役の点数の上書き { goko: 100 }
   };
   const HAND = { none: 0, roku: 20, nana: 30 };
@@ -94,7 +95,8 @@
     const allYaku = players.reduce((s, p) => s + p.yakuPoints, 0);
     players.forEach((p) => {
       p.othersYaku = allYaku - p.yakuPoints;
-      p.score = !complete ? null : fuke ? 0 : (p.cardPoints - 88 + p.yakuPoints * 2 - p.othersYaku) * mult;
+      p.score = !complete ? null : fuke ? 0
+        : (rules.minus ? p.cardPoints - 88 + p.yakuPoints * 2 - p.othersYaku : p.cardPoints + p.yakuPoints) * mult;
     });
     return { players, remaining, complete, fuke, mult };
   }

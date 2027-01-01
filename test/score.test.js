@@ -88,6 +88,15 @@ test('特殊ルール', () => {
   assert.equal(scoreRound(base, { points: { ameshima: 10 } }).players[0].yakuPoints, 10);
 });
 
+test('マイナスなしでは札の点と自分の役だけを足す', () => {
+  const round = deal(['07-tane', '10-tane', '06-tane'], ['01-tanzaku', '02-tanzaku', '03-tanzaku']);
+  const scores = (rules) => scoreRound(round, rules).players.map((p) => p.score);
+  assert.deepEqual(scores({ minus: false }), [30 + 20, 15 + 40, 219 + 400]);
+  assert.deepEqual(scores({ minus: true }), scores());
+  assert.deepEqual(scoreRound({ ...round, mult: 2 }, { minus: false, useBa: true }).players.map((p) => p.score), [100, 110, 1238]);
+  assert.deepEqual(scores({ minus: false, fuke: true }), [0, 0, 0]);
+});
+
 test('札が残っている間は得点を確定しない', () => {
   const r = scoreRound({ owner: { '01-hikari': 0 } });
   assert.equal(r.remaining, 47);

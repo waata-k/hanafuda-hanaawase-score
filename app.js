@@ -35,6 +35,8 @@
     return el;
   }
   const signed = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + -n : '0');
+  // マイナスなしの設定では符号を付けない
+  const fmt = (n) => (state.rules.minus ? signed(n) : String(n));
   const cls = (n) => (n > 0 ? 'plus' : n < 0 ? 'minus' : '');
   const nameOf = (p) => state.names[p].trim() || ['甲', '乙', '丙'][p];
   const markOf = (p) => Array.from(nameOf(p))[0];
@@ -85,7 +87,7 @@
       onclick: () => { state.active = p; update(); },
     },
     h('span', { className: 'who' }, h('b', {}, nameOf(p)), finished() ? null : h('small', {}, roles[(p - parent + 3) % 3])),
-    h('span', { className: `total ${cls(t.totals[p])}` }, signed(t.totals[p])),
+    h('span', { className: `total ${cls(t.totals[p])}` }, fmt(t.totals[p])),
     h('small', { className: 'live' }, `${live.players[p].count}枚 ${live.players[p].cardPoints}点`))));
     if (focused !== undefined && focused !== null) $('players').children[focused].focus();
   }
@@ -132,11 +134,13 @@
           ? h('ul', {}, x.yaku.map((y) => h('li', {}, `${y.name} ${y.points}`)))
           : x.nagashi ? '雨島役流し' : 'なし')),
         row('札の点', (x) => String(x.cardPoints)),
-        row('基準', () => '−88'),
-        row('自分の役×2', (x) => signed(x.yakuPoints * 2)),
-        row('他の2人の役', (x) => signed(-x.othersYaku)),
+        state.rules.minus ? [
+          row('基準', () => '−88'),
+          row('自分の役×2', (x) => signed(x.yakuPoints * 2)),
+          row('他の2人の役', (x) => signed(-x.othersYaku)),
+        ] : row('自分の役', (x) => signed(x.yakuPoints)),
         r.mult > 1 ? row('場', () => `×${r.mult}`) : null,
-        row('得点', (x) => h('td', { className: x.score === null ? '' : cls(x.score) }, x.score === null ? '…' : signed(x.score)), 'sum'))));
+        row('得点', (x) => h('td', { className: x.score === null ? '' : cls(x.score) }, x.score === null ? '…' : fmt(x.score)), 'sum'))));
   }
 
   function renderHistory(t) {
@@ -148,10 +152,10 @@
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '回'), P.map((p) => h('th', { scope: 'col', className: `p${p}` }, nameOf(p))), h('td', {}))),
       h('tbody', {}, t.rows.map((r, i) => h('tr', { className: state.editing === i ? 'editing' : '' },
         h('th', { scope: 'row' }, String(i + 1)),
-        P.map((p) => h('td', { className: cls(r.scores[p]) }, signed(r.scores[p]), r.parent === p ? h('small', {}, ' 親') : null)),
+        P.map((p) => h('td', { className: cls(r.scores[p]) }, fmt(r.scores[p]), r.parent === p ? h('small', {}, ' 親') : null)),
         h('td', { className: 'act' }, r.fuke ? h('small', {}, 'フケ ') : null, r.mult > 1 ? h('small', {}, `×${r.mult} `) : null,
           h('button', { type: 'button', disabled: state.editing !== null, 'aria-label': `${i + 1}回戦を修正`, onclick: () => startEdit(i) }, '修正'))))),
-      h('tfoot', {}, h('tr', {}, h('th', { scope: 'row' }, '計'), P.map((p) => h('td', { className: cls(t.totals[p]) }, signed(t.totals[p]))), h('td', {})))));
+      h('tfoot', {}, h('tr', {}, h('th', { scope: 'row' }, '計'), P.map((p) => h('td', { className: cls(t.totals[p]) }, fmt(t.totals[p]))), h('td', {})))));
   }
 
   function renderStatus(t, r) {
@@ -164,7 +168,7 @@
     $('fillRest').textContent = `残りを全部${nameOf(state.active)}へ`;
     $('fillRest').disabled = done || r.complete;
     $('clear').disabled = done || r.remaining === 48;
-    $('remaining').textContent = done ? `${winners}の勝ち（${signed(best)}点）`
+    $('remaining').textContent = done ? `${winners}の勝ち（${fmt(best)}点）`
       : !r.complete ? `あと${r.remaining}枚を割り当てると得点が出ます。`
       : r.fuke ? 'フケ（20点以下の人がいるため全員引き分け）です。' : '48枚そろいました。';
     $('remaining').className = 'remaining' + (done ? ' winner' : '');
@@ -234,6 +238,7 @@
 
   // ---- 役一覧と設定 ----
   function renderYaku() {
+    $('formula').textContent = state.rules.minus ? '得点 ＝ 札の点 − 88 ＋ 自分の役 × 2 − 他の2人の役' : '得点 ＝ 札の点 ＋ 自分の役';
     $('yakuList').replaceChildren(...H.YAKU.map((y) => {
       const voids = y.id === 'matsukiri' ? (state.rules.matsukiriExclusive ? ['goko', 'shiko'] : []) : y.voidedBy || [];
       const names = voids.map((v) => H.YAKU.find((z) => z.id === v).name).join('か');
@@ -259,6 +264,8 @@
         h('label', { className: 'field' }, '回数', h('select', { onchange: (e) => { s.totalRounds = Number(e.target.value); update(); } },
           roundOptions.map((n) => h('option', { value: n, selected: s.totalRounds === n }, `${n}回戦`)))),
         h('small', {}, '名前は座っている順（親→胴二→ビキの回り順）に入れてください。')),
+      h('fieldset', {}, h('legend', {}, '得点の数え方'),
+        check('minus', '得点のマイナスあり', 'オフにすると、88点と他の2人の役を引かず、「札の点＋自分の役」を得点にする')),
       h('fieldset', {}, h('legend', {}, '特殊ルール'),
         check('useBa', '大場・絶場', '最初の場札に光札があれば、得点を2倍か3倍にする'),
         check('useHand', '七カス・六カス', '配られた手札がカスばかりなら、他の2人から30点か20点ずつもらう'),
