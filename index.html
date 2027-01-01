@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花合わせ 点数計算</title>
+<meta name="description" content="3人で遊ぶ花札「花合わせ」の点数計算アプリ。取った札をタップするだけで、役と得点を自動で計算します。">
+<meta name="theme-color" content="#e6e4d2">
+<link rel="icon" href="cards/08-hikari.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>花合わせ 点数計算</h1>
+  <p id="round" class="round"></p>
+  <nav>
+    <button type="button" data-open="yakuDialog">役一覧</button>
+    <button type="button" data-open="settingsDialog">設定</button>
+  </nav>
+</header>
+
+<div id="players" class="players" role="radiogroup" aria-label="札を割り当てる人"></div>
+
+<main>
+  <section class="entry" aria-labelledby="entryTitle">
+    <div class="entry-head">
+      <h2 id="entryTitle">取り札</h2>
+      <p id="hint" class="hint"></p>
+      <div class="tools">
+        <button type="button" id="fillRest"></button>
+        <button type="button" id="clear">札をすべて戻す</button>
+      </div>
+    </div>
+    <div id="board" class="board"></div>
+    <div id="extras" class="extras"></div>
+  </section>
+
+  <section class="result" aria-labelledby="resultTitle">
+    <h2 id="resultTitle">この回の計算</h2>
+    <div id="result"></div>
+    <p id="remaining" class="remaining" role="status"></p>
+    <div class="commit">
+      <button type="button" id="commit" class="primary"></button>
+      <button type="button" id="cancelEdit" hidden>修正をやめる</button>
+    </div>
+  </section>
+
+  <section class="history" aria-labelledby="historyTitle">
+    <h2 id="historyTitle">成績表</h2>
+    <div id="history"></div>
+  </section>
+</main>
+
+<footer>
+  札の画像: <a href="https://github.com/dotty-dev/Hanafuda-Louie-Recolor">Hanafuda-Louie-Recolor</a>（原画 <a href="https://commons.wikimedia.org/wiki/Category:Hanafuda_by_Louie_Mantia">Louie Mantia</a>）、<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>
+</footer>
+
+<dialog id="yakuDialog" aria-labelledby="yakuTitle">
+  <div class="dialog-head"><h2 id="yakuTitle">役一覧</h2><button type="button" data-close>閉じる</button></div>
+  <p class="formula">得点 ＝ 札の点 − 88 ＋ 自分の役 × 2 − 他の2人の役</p>
+  <p>札の点は、光札20点、種札10点、短冊札5点、カス札1点です。</p>
+  <div id="yakuList"></div>
+</dialog>
+
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="dialog-head"><h2 id="settingsTitle">設定</h2><button type="button" data-close>閉じる</button></div>
+  <div id="settings"></div>
+</dialog>
+
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
