@@ -3,6 +3,7 @@
   const { h, nameOf, active, owner, give } = window.HanafudaApp;
   const { CARDS } = window.Hanafuda;
   const $ = (id) => document.getElementById(id);
+  const VERSION = new URL(document.currentScript.src).search; // 部品の版をそろえる（tools/stamp.js）
   const KEY = 'hanaawase-samples-v1', SIZE = 1100;
   const nameById = Object.fromEntries(CARDS.map((c) => [c.id, c.name]));
 
@@ -17,7 +18,7 @@
   const waiting = new Map();
   function ask(message) {
     if (!worker) {
-      worker = new Worker('photo-worker.js');
+      worker = new Worker('photo-worker.js' + VERSION);
       worker.onmessage = ({ data }) => { const w = waiting.get(data.key); waiting.delete(data.key); if (data.error) w.reject(new Error(data.error)); else w.resolve(data.result); };
       worker.onerror = (e) => { e.preventDefault(); waiting.forEach((w) => w.reject(new Error('worker'))); waiting.clear(); worker = null; };
     }

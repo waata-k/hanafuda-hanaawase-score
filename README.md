@@ -43,6 +43,12 @@
 
 見本の `templates.js` は、`cards/` の画像から `python3 tools/make-templates.py cards 作業用フォルダ templates.js` で作ります（macOS と Pillow が必要）。
 
+JavaScript か CSS を変えたら、公開前に版番号を付け直します（忘れるとテストが失敗します）。
+
+```bash
+node tools/stamp.js
+```
+
 ```bash
 node --test
 ```
