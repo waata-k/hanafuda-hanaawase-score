@@ -4,6 +4,7 @@
   const KEY = 'hanaawase-v1';
   const $ = (id) => document.getElementById(id);
   const P = [0, 1, 2];
+  const KIND = { hikari: '光札', tane: '種札', tanzaku: '短冊札', kasu: 'カス札' };
 
   const emptyDraft = () => ({ owner: {}, hand: ['none', 'none', 'none'], mult: 1 });
   const initial = () => ({
@@ -88,7 +89,9 @@
     },
     h('span', { className: 'who' }, h('b', {}, nameOf(p)), finished() ? null : h('small', {}, roles[(p - parent + 3) % 3])),
     h('span', { className: `total ${cls(t.totals[p])}` }, fmt(t.totals[p])),
-    h('small', { className: 'live' }, `${live.players[p].count}枚 ${live.players[p].cardPoints}点`))));
+    h('small', { className: 'live' }, `${live.players[p].count}枚 ${live.players[p].cardPoints}点`),
+    h('span', { className: 'kinds' }, Object.entries(live.players[p].kinds).map(([k, n]) => h('span', { className: n ? '' : 'zero', title: KIND[k] },
+      h('small', {}, `${H.POINTS[k]}点`), h('b', {}, `${n}枚`)))))));
     if (focused !== undefined && focused !== null) $('players').children[focused].focus();
   }
 

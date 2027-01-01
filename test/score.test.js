@@ -56,6 +56,7 @@ test('手計算した例と一致する', () => {
   // C: 五光200 青短40 六短30 のみ30 松桐坊主20 くさ20 藤島20 桐島20 雨島20 = 400
   assert.equal(c, 400);
   assert.deepEqual(r.players.map((p) => p.cardPoints), [30, 15, 219]);
+  assert.deepEqual(r.players.map((p) => Object.values(p.kinds)), [[0, 3, 0, 0], [0, 0, 3, 0], [5, 6, 7, 24]]);
   assert.deepEqual(r.players.map((p) => p.score), [30 - 88 + 40 - 440, 15 - 88 + 80 - 420, 219 - 88 + 800 - 60]);
 });
 

@@ -86,7 +86,9 @@
       if (nagashi) yaku = [];
       const hand = rules.useHand ? HAND[(round.hand || [])[p]] || 0 : 0;
       if (hand) yaku = yaku.concat({ id: 'hand', name: hand === 30 ? '七カス' : '六カス', points: hand });
-      return { count: cards.length, cardPoints, yaku, nagashi, yakuPoints: yaku.reduce((s, y) => s + y.points, 0) };
+      const kinds = { hikari: 0, tane: 0, tanzaku: 0, kasu: 0 };
+      cards.forEach((c) => { kinds[c.type]++; });
+      return { count: cards.length, kinds, cardPoints, yaku, nagashi, yakuPoints: yaku.reduce((s, y) => s + y.points, 0) };
     });
     const remaining = CARDS.length - players.reduce((s, p) => s + p.count, 0);
     const complete = remaining === 0;
@@ -107,7 +109,7 @@
     return [0, 1, 2].map((i) => (parent + i) % 3).find((p) => scores[p] === best);
   }
 
-  const api = { CARDS, MONTHS, YAKU, DEFAULT_RULES, yakuPoints, findYaku, scoreRound, nextParent };
+  const api = { CARDS, POINTS, MONTHS, YAKU, DEFAULT_RULES, yakuPoints, findYaku, scoreRound, nextParent };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Hanafuda = api;
 })(typeof self !== 'undefined' ? self : this);

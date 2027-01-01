@@ -6,7 +6,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--mat); color: var(--ink); font: 16px/1.6 "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif; font-variant-numeric: tabular-nums; }
 h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
-h1, h2, .player b { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+h1, h2, .player .who b { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
 h1 { font-size: 1.3rem; } h2 { font-size: 1.1rem; }
 small { font-size: .8rem; color: var(--soft); }
 button, select, input { font: inherit; color: inherit; }
@@ -24,12 +24,16 @@ button:disabled { opacity: .45; cursor: default; }
 .players { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-block: 8px; background: var(--mat); }
 .player { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; text-align: left; padding: 6px 12px; border: 2px solid var(--c); white-space: normal; }
 .player .who { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
-.player b { font-size: 1.1rem; color: var(--c); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player .who b { font-size: 1.1rem; color: var(--c); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .player .who small { white-space: nowrap; }
 .player .total { font-size: 1.3rem; font-weight: 700; }
 .player .live { grid-column: 1 / -1; }
+.player .kinds { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; margin-top: 3px; padding-top: 3px; border-top: 1px solid var(--line); line-height: 1.25; text-align: center; white-space: nowrap; }
+.player .kinds small { display: block; font-size: .7rem; }
+.player .kinds b { font: 700 .85rem "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif; }
+.player .kinds .zero b { font-weight: 400; opacity: .6; }
 .player[aria-checked=true] { background: var(--c); }
-.player[aria-checked=true] * { color: #fff; }
+.player[aria-checked=true] *, .player[aria-checked=true] .who b { color: #fff; }
 
 main { display: grid; gap: 24px; padding-block: 8px 32px; }
 .entry-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 10px; }
@@ -91,6 +95,8 @@ fieldset { border: 0; margin-bottom: 24px; display: grid; gap: 8px; min-width: 0
   .top nav { gap: 6px; } .top nav button { padding-inline: .5rem; font-size: .85rem; }
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
   .cards { gap: 3px; }
+  .player .kinds small { font-size: 9px; } .player .kinds b { font-size: 11px; }
+  .player .kinds { margin-inline: -4px; }
   .player { padding: 4px 8px; grid-template-columns: minmax(0, 1fr); line-height: 1.35; }
   .card.owned .mark { width: 19px; height: 19px; font-size: 12px; }
   .tools { margin-left: 0; }
