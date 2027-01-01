@@ -41,7 +41,7 @@ main { display: grid; gap: 24px; padding-block: 8px 32px; }
 .card:disabled { opacity: 1; }
 .card img { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 2px #0005; }
 .card.owned { box-shadow: 0 0 0 3px var(--c); }
-.card.other img { opacity: .4; }
+.card.other { background: #fff; } .card.other img { opacity: .62; }
 .mark { display: none; }
 .card.owned .mark { display: grid; place-items: center; position: absolute; right: -3px; bottom: -3px; width: 22px; height: 22px; border-radius: 6px 0 4px; background: var(--c); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; }
 .extras { display: flex; flex-wrap: wrap; gap: 10px 20px; } .extras:not(:empty) { margin-top: 16px; }

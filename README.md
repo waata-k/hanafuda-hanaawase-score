@@ -37,4 +37,4 @@ node --test
 
 ## 札の画像
 
-`cards/` の画像は [Hanafuda-Louie-Recolor](https://github.com/dotty-dev/Hanafuda-Louie-Recolor)（dotty-dev）のもので、原画は [Louie Mantia](https://commons.wikimedia.org/wiki/Category:Hanafuda_by_Louie_Mantia) の作品です。ライセンスは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) です。ファイル名だけを変更しています。
+`cards/` の画像は、Louie Mantia さんの原画をもとに、すけじょさんが伝統的な配色にしたものです（[Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_Hanafuda_with_traditional_colors_%28black_border%29)）。ライセンスは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) です。ファイル名だけを変更しています。
